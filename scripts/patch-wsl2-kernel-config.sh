@@ -65,8 +65,24 @@ BBR_CONFIGS=(
     "CONFIG_NET_SCH_FQ=y"
 )
 
+# WayDroid configs
+WAYDROID_CONFIGS=(
+    "CONFIG_PSI=y"
+    "CONFIG_IPV6_ROUTER_PREF=y"
+    "CONFIG_IPV6_ROUTE_INFO=y"
+    "CONFIG_IPV6_MULTIPLE_TABLES=y"
+    "CONFIG_IPV6_SUBTREES=y"
+    "CONFIG_DMABUF_HEAPS=y"
+    "CONFIG_DMABUF_HEAPS_SYSTEM=y"
+    "CONFIG_STAGING=y"
+    "CONFIG_ASHMEM=y"
+    "CONFIG_ANDROID=y"
+    "CONFIG_ANDROID_BINDER_IPC=m"
+    "CONFIG_ANDROID_BINDERFS=y"
+    "CONFIG_ANDROID_BINDER_DEVICES=\"binder,hwbinder,vndbinder\""
+)
 # Combine all configs
-ALL_CONFIGS=("${DOCKER_CONFIGS[@]}" "${BBR_CONFIGS[@]}")
+ALL_CONFIGS=("${DOCKER_CONFIGS[@]}" "${BBR_CONFIGS[@]}" "${WAYDROID_CONFIGS[@]}")
 
 # Create a temporary file for processing
 TMP_FILE=$(mktemp)
