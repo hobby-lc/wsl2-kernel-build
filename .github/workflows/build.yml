@@ -109,11 +109,14 @@ jobs:
           echo "::group::Build modules"
           if [[ "${{ github.event.inputs.kernelBranch }}" == "linux-msft-wsl-6.18.y" ]]; then
             make -j$(nproc) INSTALL_MOD_PATH="$PWD/modules" modules_install
+            make headers_install INSTALL_HDR_PATH="$PWD/headers"
+            make -C tools/perf NO_JEVENTS=1 NO_JVMTI=1 NO_LIBTRACEEVENT=1 install DESTDIR="$PWD/perf" prefix=/
+            
             if [ ! -f "Microsoft/scripts/gen_artifacts_vhdx.sh" ]; then
               echo "Error: gen_artifacts_vhdx.sh script not found"
               exit 1
             fi
-            sudo ./Microsoft/scripts/gen_artifacts_vhdx.sh "$PWD/modules" $(make -s kernelrelease) arch/x86/boot/modules.vhdx
+            sudo ./Microsoft/scripts/gen_artifacts_vhdx.sh "$PWD/modules" "$PWD/headers" "$PWD/perf" $(make -s kernelrelease) arch/x86/boot/modules.vhdx
             if [ ! -f "arch/x86/boot/modules.vhdx" ]; then
               echo "Error: Modules VHDX generation failed"
               exit 1
