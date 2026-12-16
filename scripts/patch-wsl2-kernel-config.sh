@@ -83,7 +83,8 @@ WAYDROID_CONFIGS=(
     "CONFIG_ANDROID_BINDER_DEVICES=\"binder,hwbinder,vndbinder\""
 )
 # Combine all configs
-ALL_CONFIGS=("${DOCKER_CONFIGS[@]}" "${BBR_CONFIGS[@]}" "${WAYDROID_CONFIGS[@]}")
+# ALL_CONFIGS=("${DOCKER_CONFIGS[@]}" "${BBR_CONFIGS[@]}" "${WAYDROID_CONFIGS[@]}")
+ALL_CONFIGS=("${WAYDROID_CONFIGS[@]}")
 
 # Create a temporary file for processing
 TMP_FILE=$(mktemp)
@@ -116,7 +117,7 @@ done
 # Replace original file with the modified one
 mv "$TMP_FILE" "$CONFIG_FILE"
 
-echo "Successfully applied Docker and BBR compatibility settings to $CONFIG_FILE"
-echo "Applied ${#DOCKER_CONFIGS[@]} Docker compatibility configs"
-echo "Applied ${#BBR_CONFIGS[@]} BBR configs"
+# echo "Successfully applied Docker and BBR compatibility settings to $CONFIG_FILE"
+# echo "Applied ${#DOCKER_CONFIGS[@]} Docker compatibility configs"
+# echo "Applied ${#BBR_CONFIGS[@]} BBR configs"
 echo "Applied ${#WAYDROID_CONFIGS[@]} WAYDROID_CONFIGS configs"
