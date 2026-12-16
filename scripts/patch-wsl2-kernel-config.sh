@@ -63,6 +63,7 @@ BBR_CONFIGS=(
     "CONFIG_TCP_CONG_BBR=y"
     "CONFIG_NET_SCH_FQ_CODEL=y"
     "CONFIG_NET_SCH_FQ=y"
+    "CONFIG_DEFAULT_TCP_CONG=\"cubic\""
 )
 
 # WayDroid configs
@@ -118,3 +119,4 @@ mv "$TMP_FILE" "$CONFIG_FILE"
 echo "Successfully applied Docker and BBR compatibility settings to $CONFIG_FILE"
 echo "Applied ${#DOCKER_CONFIGS[@]} Docker compatibility configs"
 echo "Applied ${#BBR_CONFIGS[@]} BBR configs"
+echo "Applied ${#WAYDROID_CONFIGS[@]} WAYDROID_CONFIGS configs"
