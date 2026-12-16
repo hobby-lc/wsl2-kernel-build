@@ -94,7 +94,7 @@ jobs:
         id: build-kernel
         run: |
           echo "::group::Build kernel"
-          yes "" | make -j$(nproc) KCONFIG_CONFIG=Microsoft/config-wsl
+          yes "" | make -j$(nproc) KCONFIG_CONFIG=Microsoft/config-wsl olddefconfig
           if [ ! -f "arch/x86/boot/bzImage" ]; then
             echo "Error: Kernel build failed - bzImage not found"
             exit 1
